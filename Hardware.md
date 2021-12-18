@@ -2,7 +2,7 @@ The project is hardware-dependent. The system has two parts: onboard transmitter
 
 Both transmitter and receiver use an Arduino compatible, ESP32 based, LoRa enabled development board made by HelTec Automation. The model number is WiFi LoRa 32 (V2), and the product information can be found on [HelTec's website](https://heltec.org/project/wifi-lora-32/). 
 
-The board supports LoRa, WiFi, Bluetooth, and has Li-PO management integrated in. A status display can also be displayed on an OLED panel.
+The board supports LoRa, WiFi, Bluetooth, and has integrated Li-PO management.
 It was picked because all of the built-in capabilities would substantially simplify our development cycle and ensure that all of our design criteria are met. Furthermore, it is quite inexpensive ($25). 
 
 The transmitter is interfaced via i2c protocol with a [BerryGPS Board](https://ozzmaker.com/berrygps-berrygps-imu-quick-start-guide/) which provides a suite of sensors including:
