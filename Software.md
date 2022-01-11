@@ -1,3 +1,15 @@
+# Architecture:
+
+SkyNet has two parts. The hardware side of things: the onboard transmitter, and the receiver, are written in C++ like standard Arduino. 
+The ground software is written in JavaScript(& HTML/CSS) using nodeJS wrapped in the electron framework. 
+
+## Dataflow:
+1. On board, transmitter interface with sensory via I2C, collects data, then sends the data in a package via LoRa following the package format.
+1. The receiver reads the data package and then appends the package RSSI, then prints it out via serial.
+1. The ground software reads the serial printout, prases it into a JSON struct, then plots and displays the data.
+
+## Package:
+
 Raw Package Format:
 >     tof_data,
 >     bmp.temperature,
