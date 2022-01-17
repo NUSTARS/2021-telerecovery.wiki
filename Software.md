@@ -1,4 +1,4 @@
-# Architecture:
+# Architecture
 
 SkyNet has two parts. The hardware side of things: the onboard transmitter, and the receiver, are written in C++ like standard Arduino. 
 The ground software is written in JavaScript(& HTML/CSS) using nodeJS wrapped in the electron framework. 
@@ -8,7 +8,11 @@ The ground software is written in JavaScript(& HTML/CSS) using nodeJS wrapped in
 1. The receiver reads the data package and then appends the package RSSI, then prints it out via serial.
 1. The ground software reads the serial printout, prases it into a JSON struct, then plots and displays the data.
 
-## Package:
+## Package
+
+Data is mostly floats and is sent byte by byte using uint8_t array for the LoRa library to transmit. Then the transmitted data is reconstructed back to float. 
+ToF data is the only exception and is uint8_t. 
+Package payload size is 49 bytes.
 
 Raw Package Format:
 >     tof_data,
@@ -24,5 +28,5 @@ Raw Package Format:
 >     mag_event.magnetic.x,
 >     mag_event.magnetic.y,
 >     mag_event.magnetic.z
-Plus Receiver Addition:
+Plus Receiver Addition
 >     Package RSSI
